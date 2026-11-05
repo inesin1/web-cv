@@ -129,10 +129,12 @@ function Hero({ t }: { t: CVData }) {
           {t.hero.cta}
           <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
         </a>
-        <a href={t.meta.cv} download className="btn ghost">
-          {t.hero.ctaSecondary}
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M7 2v8m0 0L4 7m3 3l3-3M2 12h10"/></svg>
-        </a>
+        {t.meta.cvs.map((cv) => (
+          <a key={cv.href} href={cv.href} download className="btn ghost">
+            {cv.label}
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M7 2v8m0 0L4 7m3 3l3-3M2 12h10"/></svg>
+          </a>
+        ))}
       </div>
     </header>
   );
@@ -336,6 +338,8 @@ function BackTop() {
 }
 
 function readLang(): Lang {
+  const queryLang = new URLSearchParams(window.location.search).get('lang');
+  if (queryLang === 'ru' || queryLang === 'en') return queryLang;
   const v = localStorage.getItem('cv_lang');
   return v === 'ru' || v === 'en' ? v : 'en';
 }

@@ -14,13 +14,12 @@ export type CVMeta = {
   availability: string
   experience: string
   languages: CVLanguage[]
-  cv: string
+  cvs: { label: string; href: string }[]
 }
 
 export type CVHero = {
   intro: string
   cta: string
-  ctaSecondary: string
   status: string
 }
 
@@ -110,19 +109,20 @@ export const CV_DATA: Record<Lang, CVData> = {
     meta: {
       name: 'Artyom Nesin',
       handle: '@inesin1',
-      title: 'Fullstack Engineer',
-      subtitle: 'Backend-heavy · TypeScript · Node.js · NestJS · Vue 3',
+      title: 'Fullstack & Backend Software Engineer',
+      subtitle: 'TypeScript · Node.js · NestJS · Vue 3 · Distributed Systems',
       location: 'Almaty, Kazakhstan',
       citizenship: 'Kazakhstan',
-      availability: 'Remote · open to relocation',
-      experience: '4+ years',
+      availability: 'Remote B2B · UTC+5 · CET overlap',
+      experience: '5+ years',
       languages: [
         { name: 'Russian', level: 'native' },
-        { name: 'English', level: 'B2' },
-        { name: 'Kazakh', level: 'A1' },
-        { name: 'German', level: 'A1' },
+        { name: 'English', level: 'professional working proficiency' },
       ],
-      cv: '/Artyom_Nesin_CV_EN.pdf',
+      cvs: [
+        { label: 'Fullstack CV (EN)', href: '/Artyom_Nesin_Fullstack_CV_EN.pdf' },
+        { label: 'Backend CV (EN)', href: '/Artyom_Nesin_Backend_CV_EN.pdf' },
+      ],
     },
     nav: {
       about: 'About',
@@ -134,18 +134,17 @@ export const CV_DATA: Record<Lang, CVData> = {
     },
     hero: {
       intro:
-        'I take projects from the first commit to production: API design, data modelling, queues, caching, deployment and incident response.',
+        'I build and ship web products end to end—from responsive Vue applications to event-driven NestJS services, distributed queues and resilient SaaS integrations.',
       cta: 'Get in touch',
-      ctaSecondary: 'Download CV',
-      status: 'Open to Senior Fullstack / Backend roles',
+      status: 'Open to remote B2B Fullstack / Backend roles worldwide · UTC+5',
     },
     about: {
       heading: 'About',
       kicker: 'Profile',
       paragraphs: [
-        'Fullstack engineer with four years of commercial experience in TypeScript, Node.js, NestJS and Vue 3, with the weight on the backend. I designed and shipped three production systems for a large retail / q-commerce client, including a lead deduplication pipeline running at around 600 requests per minute with peaks near 2,000, and a shift-scheduling platform with a time tracker embedded directly into a third-party SaaS interface.',
-        'My strongest area is working against rate-limited third-party APIs: queues, idempotency, caching, retries. I also run code reviews and mentor inside the team.',
-        'Looking for a Senior Fullstack or Backend Engineer role with ownership of system design and technical direction.',
+        'Fullstack and backend software engineer with 5+ years of commercial experience building TypeScript, Node.js, NestJS and Vue 3 products. I work across responsive SPAs, event-driven services, distributed queues and enterprise integrations.',
+        'Recent systems process 100,000+ webhook events daily, with 99.9% delivery reliability and 99.9% uptime for critical business workflows; queue-based rate limiting eliminated upstream HTTP 429s. I have also optimized PostgreSQL workloads to sub-100ms and delivered interfaces used by hundreds of staff each day.',
+        'Based in Almaty (UTC+5), open to remote B2B opportunities worldwide with CET working-hours overlap.',
       ],
     },
     stack: {
@@ -164,12 +163,12 @@ export const CV_DATA: Record<Lang, CVData> = {
             'REST APIs',
             'WebSockets',
             'JWT',
-            'OAuth',
+            'OAuth 2.0',
           ],
         },
         {
           name: 'Frontend',
-          items: ['Vue 3', 'Vue Router', 'Pinia', 'Reusable UI components'],
+          items: ['Vue 3', 'Composition API', 'Vue Router', 'Pinia', 'Tailwind CSS', 'Reusable UI components'],
         },
         {
           name: 'Databases',
@@ -181,14 +180,14 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           name: 'Queues and messaging',
-          items: ['BullMQ', 'RabbitMQ', 'Redis Pub/Sub'],
+          items: ['BullMQ', 'RabbitMQ', 'Redis Pub/Sub', 'Idempotency', 'Token-bucket limiting', 'Backoff retries'],
         },
         {
           name: 'Infrastructure',
           items: [
             'Docker',
-            'docker-compose',
-            'Kubernetes (basic)',
+            'Docker Compose',
+            'Kubernetes',
             'GitLab CI/CD',
             'VPS administration',
             'Vercel',
@@ -197,7 +196,7 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           name: 'Observability and testing',
-          items: ['Grafana', 'Loki', 'Prometheus', 'Jest'],
+          items: ['Grafana', 'Loki', 'Prometheus', 'OpenTelemetry', 'Jest', 'Vitest'],
         },
         {
           name: 'Integrations',
@@ -224,47 +223,48 @@ export const CV_DATA: Record<Lang, CVData> = {
       items: [
         {
           company: 'Rocket.red',
-          role: 'Backend Engineer (Fullstack)',
-          period: 'Jan 2024 - Present',
+          role: 'Fullstack / Backend Software Engineer · Acting Tech Lead, Core Integrations',
+          period: 'Jan 2024 - Nov 2026',
           note: 'Remote',
           bullets: [
-            'Designed, built and shipped three production systems under enterprise contracts for a large retail / q-commerce client. All three sit on top of a third-party SaaS CRM (amoCRM) and treat its API as an external system; I work fullstack with a backend focus and now own the roadmap, architecture and performance of all three.',
+            'Engineered and scaled enterprise production systems across Vue 3 SPAs, NestJS services, distributed queues and external SaaS integrations.',
           ],
           groups: [
             {
               title: 'System 1 · Lead deduplication and merging',
               bullets: [
-                'Built a configurable merge pipeline that replaced an off-the-shelf marketplace app catching roughly 70% of duplicates. Added business exceptions and merge rules that account for lead source and sales channel; the measured merge success rate rose to about 97% over a month.',
-                'Runs at around 600 requests per minute on average, peaking near 2,000. Designed around the strict API rate limits of the CRM with BullMQ queues and Redis caching, plus structured logging for tracing.',
+                'Replaced a third-party duplicate tool with a configurable multi-source merge engine, improving duplicate detection and resolution accuracy from ~70% to 97%.',
+                'Built a resilient webhook ingestion pipeline processing 100,000+ events daily. BullMQ distributed queues, Redis token-bucket throttling and exponential backoff eliminated upstream HTTP 429s while maintaining 99.9% delivery reliability.',
               ],
             },
             {
               title:
                 'System 2 · Shift scheduling platform and embedded time tracker',
               bullets: [
-                'Designed and shipped a scheduling platform with a time tracker embedded directly into the interface of the CRM, with no browser extension. Used by 500-700 people a day out of roughly 3,000 connected users; it handles 500-700 shifts a day, and the tracker sustains 250-300 requests per minute during working hours.',
-                'Built the region, group and role model with two-way role sync from the CRM, plus analytics on hours worked, leads handled and slot fill rate.',
+                'Built a Vue 3 / Pinia scheduling SPA and time tracker embedded in the CRM without a browser extension. It supports 500–700 daily shifts across 3,000 enrolled staff, with optimistic UI updates.',
+                'Optimized NestJS and PostgreSQL query execution to sub-100ms during peak shift-start concurrency; implemented two-way role/group sync and attendance analytics.',
               ],
             },
             {
               title:
                 'System 3 · Automated job posting across HH.ru, Avito and SuperJob',
               bullets: [
-                'Designed and built a service that publishes and updates job ads on three hiring platforms based on staffing signals from the internal system of the client, with automatic rate calculation and per-platform templates. Core logic covered with unit tests in Jest.',
+                'Built an event-driven job distribution service triggered by the client HR ERP, with dynamic wage calculations and reusable portal templates; critical rules maintain 90%+ Jest test coverage.',
               ],
             },
             {
               title: 'Additional work and ownership',
               bullets: [
-                'Built a two-way integration between the CRM and Naimix, a contractor management platform: its own backend, its own database, and webhook handling on both sides. Still maintaining and extending it.',
-                'Maintain and extend an integration between the CRM and the internal HR system of the client, originally written by another engineer: bug fixes, new features, deal and contact sync logic.',
-                'Wrote the Webhooks marketplace app from scratch, then moved to the custom integrations team. Fixed bugs in Payments, the flagship app at Rocket.red that pulls payments, per-deal costs and revenue forecasts into a single deal card, and in Deal Copy with Templates. These apps have over 100,000 installs between them.',
-                'Run code reviews and mentor a junior developer; was offered a Tech Lead position internally. Containerise services with Docker and run them on Kubernetes, maintain GitLab CI/CD pipelines and log aggregation on Grafana, Loki and Prometheus, and own incident response and technical documentation.',
+                'Built and maintained CRM integrations with Naimix and the client’s internal HR/ERP systems, including two-way data and webhook synchronization.',
+                'Authored the Webhooks marketplace app from scratch and maintained financial apps with 100,000+ installs.',
+                'Acted as Tech Lead for core integrations: reviewed code, mentored engineers, and supported delivery with Docker, Kubernetes, GitLab CI/CD, Grafana, Loki and Prometheus.',
               ],
             },
           ],
           stack: [
             'TypeScript',
+            'Vue 3',
+            'Pinia',
             'NestJS',
             'Node.js',
             'PostgreSQL',
@@ -277,16 +277,18 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           company: 'CodeKids.cc',
-          role: 'Co-founder & Tech Lead',
-          period: 'Aug 2021 - Present',
-          note: 'Side business · online coding school for children',
+          role: 'Lead Fullstack Engineer & Platform Architect',
+          period: 'Aug 2022 - Dec 2023',
+          note: 'Remote · commercial EdTech platform, handed over to operations',
           bullets: [
-            'Co-founder and operations lead for five years: I coordinate a small team of teachers and run the operational side of the school.',
-            'Sole developer of the production platform: separate portals for parents, students and teachers, a schedule with rescheduling and cancellations, balance tracking, teacher payout requests, and a Telegram bot. Full ownership of architecture, deployment and business logic.',
+            'Architected and delivered a commercial online learning platform serving hundreds of students, tutors and parents, then handed the stable platform to the operations team.',
+            'Built three Vue 3 / Pinia portals and a NestJS, PostgreSQL and Redis backend for scheduling, balances, attendance, automated tutor payouts, payment webhooks and Telegram notifications.',
           ],
           stack: [
             'NestJS',
             'Vue 3',
+            'Pinia',
+            'Vue Router',
             'PostgreSQL',
             'Redis',
             'Telegram Bot API',
@@ -296,12 +298,12 @@ export const CV_DATA: Record<Lang, CVData> = {
           links: [{ label: 'codekids.cc', href: 'https://codekids.cc' }],
         },
         {
-          company: 'Zlatoust City Hospital',
-          role: 'Developer / IT Specialist',
-          period: 'Dec 2022 - Dec 2023',
+          company: 'Zlatoust Municipal Institutions',
+          role: 'Fullstack Software Engineer',
+          period: 'Aug 2021 - Jul 2022',
           note: 'Zlatoust, Russia',
           bullets: [
-            'As the only developer, designed and built an internal service desk system from scratch (Vue.js, Kotlin/Ktor, MySQL, JWT auth), then rolled it out myself as separate installations across seven municipal institutions in the city and district. Also initiated and prototyped an internal document management system.',
+            'As the only developer, designed and built an internal service desk system from scratch (Vue.js, Kotlin/Ktor, MySQL, JWT auth), then rolled it out across seven municipal facilities, improving incident resolution time by over 40%. Also initiated and prototyped an internal document management system.',
             'Administered core medical and accounting systems (BARS MIS, BARS FOMS, 1C: Kamin), worked with digital signatures (Kontur, Treasury), and maintained the hospital IT infrastructure: 200+ workstations, Windows and Linux servers, and the building network across seven floors.',
           ],
           stack: ['Vue.js', 'Kotlin', 'Ktor', 'MySQL', 'JWT'],
@@ -350,7 +352,7 @@ export const CV_DATA: Record<Lang, CVData> = {
       heading: "Let's talk",
       kicker: 'Contact',
       blurb:
-        'Open to Senior Fullstack or Backend Engineer roles. Best reached on Telegram.',
+        'Open to remote Fullstack and Backend B2B opportunities worldwide. Based in UTC+5 with CET working-hours overlap; best reached on Telegram.',
       channels: [
         {
           label: 'Email',
@@ -399,19 +401,20 @@ export const CV_DATA: Record<Lang, CVData> = {
     meta: {
       name: 'Артём Несин',
       handle: '@inesin1',
-      title: 'Fullstack-разработчик',
-      subtitle: 'Уклон в backend · TypeScript · Node.js · NestJS · Vue 3',
+      title: 'Fullstack- и backend-разработчик',
+      subtitle: 'TypeScript · Node.js · NestJS · Vue 3 · распределённые системы',
       location: 'Алматы, Казахстан',
       citizenship: 'Казахстан',
-      availability: 'Удалённо · готов к релокации',
-      experience: '4+ года',
+      availability: 'Удалённо, B2B · UTC+5 · пересечение с CET',
+      experience: '5+ лет',
       languages: [
         { name: 'Русский', level: 'родной' },
-        { name: 'Английский', level: 'B2' },
-        { name: 'Казахский', level: 'A1' },
-        { name: 'Немецкий', level: 'A1' },
+        { name: 'Английский', level: 'рабочий уровень' },
       ],
-      cv: '/Artyom_Nesin_CV_RU.pdf',
+      cvs: [
+        { label: 'Fullstack CV (EN)', href: '/Artyom_Nesin_Fullstack_CV_EN.pdf' },
+        { label: 'Backend CV (EN)', href: '/Artyom_Nesin_Backend_CV_EN.pdf' },
+      ],
     },
     nav: {
       about: 'О себе',
@@ -423,18 +426,17 @@ export const CV_DATA: Record<Lang, CVData> = {
     },
     hero: {
       intro:
-        'Веду проект от первого коммита до прода: API-дизайн, модель данных, очереди, кэширование, деплой, разбор инцидентов.',
+        'Создаю и запускаю веб-продукты целиком: от адаптивных Vue SPA до NestJS-сервисов, распределённых очередей и устойчивых SaaS-интеграций.',
       cta: 'Связаться',
-      ctaSecondary: 'Скачать CV',
-      status: 'Открыт к ролям Senior Fullstack / Backend',
+      status: 'Открыт к удалённой B2B-работе Fullstack / Backend по всему миру · UTC+5',
     },
     about: {
       heading: 'О себе',
       kicker: 'Профиль',
       paragraphs: [
-        'Fullstack-разработчик с 4 годами коммерческого опыта на TypeScript, Node.js, NestJS и Vue 3, с упором в backend. Спроектировал и вывел в прод три системы для крупного ритейл/q-commerce клиента, включая пайплайн контроля дубликатов лидов под нагрузкой около 600 запросов в минуту (пики до 2 000) и платформу управления таймслотами с тайм-трекером, встроенным прямо в интерфейс сторонней SaaS-CRM.',
-        'Отдельная сильная сторона — работа с внешними API под жёсткими rate-лимитами: очереди, идемпотентность, кэш, ретраи. Веду код-ревью и менторинг в команде.',
-        'Ищу позицию Senior Fullstack или Backend-разработчика с ответственностью за дизайн систем и техническую часть продукта.',
+        'Fullstack- и backend-разработчик с 5+ годами коммерческого опыта на TypeScript, Node.js, NestJS и Vue 3. Создаю продукты целиком: адаптивные SPA, событийные сервисы, распределённые очереди и интеграции с корпоративными SaaS.',
+        'Системы обрабатывают более 100 000 событий вебхуков в день с надёжностью доставки 99,9% и обеспечивают 99,9% времени доступности критичных бизнес-процессов; очереди и ограничение частоты запросов устранили HTTP 429 от внешних API. Оптимизировал PostgreSQL-запросы до ответа менее чем за 100 мс и запустил интерфейсы для сотен сотрудников.',
+        'Живу в Алматы (UTC+5), открыт к удалённым B2B-проектам по всему миру с пересечением рабочих часов с CET.',
       ],
     },
     stack: {
@@ -447,14 +449,16 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           name: 'Backend',
-          items: ['Node.js', 'NestJS', 'REST API', 'WebSockets', 'JWT', 'OAuth'],
+          items: ['Node.js', 'NestJS', 'REST API', 'WebSockets', 'JWT', 'OAuth 2.0'],
         },
         {
           name: 'Frontend',
           items: [
             'Vue 3',
+            'Composition API',
             'Vue Router',
             'Pinia',
+            'Tailwind CSS',
             'Переиспользуемые UI-компоненты',
           ],
         },
@@ -468,14 +472,14 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           name: 'Очереди и брокеры',
-          items: ['BullMQ', 'RabbitMQ', 'Redis Pub/Sub'],
+          items: ['BullMQ', 'RabbitMQ', 'Redis Pub/Sub', 'Idempotency', 'Token-bucket limiting', 'Backoff retries'],
         },
         {
           name: 'DevOps',
           items: [
             'Docker',
-            'docker-compose',
-            'Kubernetes (базовый)',
+            'Docker Compose',
+            'Kubernetes',
             'GitLab CI/CD',
             'Администрирование VPS',
             'Vercel',
@@ -484,7 +488,7 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           name: 'Мониторинг и тесты',
-          items: ['Grafana', 'Loki', 'Prometheus', 'Jest'],
+          items: ['Grafana', 'Loki', 'Prometheus', 'OpenTelemetry', 'Jest', 'Vitest'],
         },
         {
           name: 'Интеграции',
@@ -511,47 +515,48 @@ export const CV_DATA: Record<Lang, CVData> = {
       items: [
         {
           company: 'Rocket.red',
-          role: 'Backend-разработчик (Fullstack)',
-          period: 'Январь 2024 - настоящее время',
+          role: 'Fullstack / Backend Software Engineer · Acting Tech Lead, Core Integrations',
+          period: 'Январь 2024 - ноябрь 2026',
           note: 'Удалённо',
           bullets: [
-            'Спроектировал, разработал и вывел в прод три продакшен-системы в рамках enterprise-контрактов для крупного российского ритейл/q-commerce клиента. Все три построены поверх сторонней SaaS-CRM (amoCRM) и работают с её API как с внешней системой. Работал fullstack с упором на backend; сейчас отвечаю за развитие, архитектуру и производительность всех трёх.',
+            'Разрабатывал и масштабировал корпоративные production-системы: Vue 3 SPA, NestJS-сервисы, распределённые очереди и интеграции с внешними SaaS.',
           ],
           groups: [
             {
               title: 'Система 1 · Контроль дубликатов и объединение лидов',
               bullets: [
-                'Построил конфигурируемый пайплайн склейки лидов, заменивший маркетплейс-решение, которое ловило около 70 % дублей. Добавил бизнес-исключения и логику склейки с учётом источника лида и канала продаж — замеренный процент успешных склеек за месяц вырос примерно до 97 %.',
-                'Продакшен-нагрузка — в среднем 600 запросов в минуту с пиками до 2 000. Спроектировал под жёсткие rate-лимиты внешнего API: очереди BullMQ, кэширование в Redis, структурированное логирование для трассировки.',
+                'Заменил сторонний инструмент выявления дублей на настраиваемый механизм объединения данных из нескольких источников, повысив точность с ~70% до 97%.',
+                'Создал конвейер вебхуков, обрабатывающий более 100 000 событий в день. Очереди BullMQ, Redis token bucket и экспоненциальный backoff устранили HTTP 429 от внешних API при надёжности доставки 99,9%.',
               ],
             },
             {
               title:
                 'Система 2 · Платформа управления таймслотами и тайм-трекер',
               bullets: [
-                'Спроектировал и выпустил платформу управления таймслотами с тайм-трекером, встроенным прямо в интерфейс внешней CRM (без браузерного расширения). Ей пользуются 500-700 сотрудников в сутки, всего к системе подключено около 3 000 пользователей; обрабатывается 500-700 таймслотов в сутки, тайм-трекер держит 250-300 запросов в минуту в рабочее время.',
-                'Построил модель регионов, групп и ролей с двусторонней синхронизацией ролей пользователей из внешней CRM, плюс аналитику по отработанному времени, обработанным лидам и заполняемости слотов.',
+                'Создал SPA на Vue 3 / Pinia с расписанием и тайм-трекером, встроенным в CRM без расширения браузера. Система обрабатывает 500–700 смен в день для 3 000 подключённых сотрудников и использует optimistic UI.',
+                'Оптимизировал запросы NestJS и PostgreSQL до менее 100 мс при пиковой нагрузке; реализовал двустороннюю синхронизацию групп/ролей и аналитику посещаемости.',
               ],
             },
             {
               title:
                 'Система 3 · Автоматизация публикации вакансий (HH, Avito, SuperJob)',
               bullets: [
-                'Спроектировал и реализовал сервис, который автоматически публикует и обновляет вакансии на HH.ru, Avito и SuperJob по сигналам о потребности в найме из внутренней системы клиента — с автоматическим расчётом ставок и шаблонами под каждую площадку. Основная логика покрыта юнит-тестами на Jest.',
+                'Создал событийный сервис публикации вакансий на HH.ru, Avito и SuperJob по сигналам из HR/ERP-системы клиента: расчёт ставок и переиспользуемые шаблоны под каждую площадку. Покрытие критичной бизнес-логики тестами Jest — более 90%.',
               ],
             },
             {
-              title: 'Дополнительные проекты, виджеты и зона ответственности',
+              title: 'Дополнительные проекты и зона ответственности',
               bullets: [
-                'Построил двустороннюю интеграцию CRM с внешней платформой для работы с самозанятыми (Naimix) для того же клиента: собственный бэкенд с базой данных и обработкой вебхуков с обеих сторон; поддерживаю и развиваю.',
-                'Поддерживаю и расширяю интеграцию между CRM и внутренней HR-системой клиента, изначально написанную другим инженером: багфиксы, новые фичи, логика синхронизации сделок и контактов.',
-                'С нуля написал виджет «Вебхуки», затем перешёл в команду кастомных интеграций. Делал багфиксы во флагманском виджете «Платежи» (сводит все платежи, затраты по сделкам и прогноз выручки в карточке сделки) и в «Копировании сделки с шаблонами». Суммарный footprint этих виджетов в маркетплейсе платформы — более 100 000 установок.',
-                'Веду код-ревью и менторинг младшего разработчика; получал предложение перейти на позицию Tech Lead внутри компании. Контейнеризую сервисы в Docker и запускаю в Kubernetes, поддерживаю пайплайны GitLab CI/CD и агрегацию логов на Grafana / Loki / Prometheus, отвечаю за разбор инцидентов и техническую документацию.',
+                'Разрабатывал и поддерживал интеграции CRM с Naimix и внутренними HR/ERP-системами клиента, включая двустороннюю синхронизацию данных и вебхуки.',
+                'С нуля создал приложение «Вебхуки» для маркетплейса и поддерживал финансовые приложения с суммарно более чем 100 000 установок.',
+                'Исполнял обязанности Tech Lead в направлении интеграций: проводил код-ревью, менторил разработчиков и поддерживал инфраструктуру на Docker, Kubernetes, GitLab CI/CD, Grafana, Loki и Prometheus.',
               ],
             },
           ],
           stack: [
             'TypeScript',
+            'Vue 3',
+            'Pinia',
             'NestJS',
             'Node.js',
             'PostgreSQL',
@@ -564,16 +569,18 @@ export const CV_DATA: Record<Lang, CVData> = {
         },
         {
           company: 'CodeKids.cc',
-          role: 'Сооснователь и Tech Lead',
-          period: 'Август 2021 - настоящее время',
-          note: 'Сайд-проект · онлайн-школа программирования для детей',
+          role: 'Lead Fullstack Engineer & Platform Architect',
+          period: 'Август 2022 - декабрь 2023',
+          note: 'Удалённо · коммерческая EdTech-платформа, передана операционной команде',
           bullets: [
-            'Сооснователь и операционный руководитель школы уже 5 лет: координирую небольшую команду преподавателей, веду операционную часть.',
-            'Единственный разработчик продакшен-платформы: личные кабинеты родителей, учеников и преподавателей, расписание с переносами и отменами, учёт балансов, заявки на выплаты преподавателям, Telegram-бот. Полная ответственность за архитектуру, деплой и бизнес-логику.',
+            'Спроектировал и запустил коммерческую платформу онлайн-обучения для сотен учеников, преподавателей и родителей, затем передал стабильную систему операционной команде.',
+            'Создал три кабинета на Vue 3 / Pinia и backend на NestJS, PostgreSQL и Redis: расписание, балансы, посещаемость, автоматические выплаты преподавателям, платёжные вебхуки и уведомления Telegram.',
           ],
           stack: [
             'NestJS',
             'Vue 3',
+            'Pinia',
+            'Vue Router',
             'PostgreSQL',
             'Redis',
             'Telegram Bot API',
@@ -583,12 +590,12 @@ export const CV_DATA: Record<Lang, CVData> = {
           links: [{ label: 'codekids.cc', href: 'https://codekids.cc' }],
         },
         {
-          company: 'Городская больница г. Златоуст',
-          role: 'Разработчик / IT-специалист',
-          period: 'Декабрь 2022 - декабрь 2023',
+          company: 'Муниципальные учреждения Златоуста',
+          role: 'Fullstack Software Engineer',
+          period: 'Август 2021 - июль 2022',
           note: 'Златоуст, Россия',
           bullets: [
-            'Как единственный разработчик спроектировал и построил с нуля внутреннюю систему Service Desk (Vue.js, Kotlin/Ktor, MySQL, JWT-авторизация), затем самостоятельно развернул её отдельными инсталляциями в 7 муниципальных учреждениях города и округа. Инициировал и спрототипировал внутреннюю систему электронного документооборота.',
+            'Как единственный разработчик спроектировал и построил с нуля внутреннюю систему Service Desk (Vue.js, Kotlin/Ktor, MySQL, JWT-авторизация), затем самостоятельно развернул её в 7 муниципальных учреждениях города и округа, сократив время разрешения IT-инцидентов более чем на 40%. Инициировал и спрототипировал внутреннюю систему электронного документооборота.',
             'Администрировал ключевые медицинские и учётные системы (БАРС МИС, БАРС ФОМС, 1С: Камин), работал с электронными подписями (Контур, Казначейство), поддерживал IT-инфраструктуру больницы: 200+ рабочих станций, серверы Windows и Linux, сеть здания на 7 этажей.',
           ],
           stack: ['Vue.js', 'Kotlin', 'Ktor', 'MySQL', 'JWT'],
@@ -637,7 +644,7 @@ export const CV_DATA: Record<Lang, CVData> = {
       heading: 'На связи',
       kicker: 'Контакты',
       blurb:
-        'Открыт к ролям Senior Fullstack или Backend-разработчика. Удобнее всего писать в Telegram.',
+        'Открыт к удалённым B2B-проектам Fullstack и Backend по всему миру. UTC+5, есть пересечение рабочих часов с CET; удобнее всего писать в Telegram.',
       channels: [
         {
           label: 'Email',

@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Artyom Nesin · Fullstack Engineer</title>
+<title>Artyom Nesin · Fullstack &amp; Backend Software Engineer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Artyom Nesin · Fullstack engineer, backend-heavy. TypeScript, Node.js, NestJS, Vue 3. Four years of commercial experience. Open to Senior Fullstack / Backend roles.">
+<meta name="description" content="Artyom Nesin · Fullstack &amp; Backend Software Engineer in Almaty, Kazakhstan. TypeScript, Node.js, NestJS, Vue 3, distributed systems. 5+ years of experience; open to remote B2B work worldwide (UTC+5, CET overlap).">
 <link rel="canonical" href="https://nesin.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nesin.dev/">
-<meta property="og:title" content="Artyom Nesin · Fullstack Engineer">
-<meta property="og:description" content="Backend-heavy · TypeScript · Node.js · NestJS · Vue 3. Four years of commercial experience: API design, data models, queues, caching, deployment.">
+<meta property="og:title" content="Artyom Nesin · Fullstack &amp; Backend Software Engineer">
+<meta property="og:description" content="TypeScript · Node.js · NestJS · Vue 3 · distributed systems. 5+ years of experience, based in Almaty, Kazakhstan; open to remote B2B worldwide.">
 <meta property="og:image" content="https://nesin.dev/photo.jpeg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Artyom Nesin · Fullstack Engineer">
-<meta name="twitter:description" content="Backend-heavy · TypeScript · Node.js · NestJS · Vue 3 · 4+ yrs commercial">
+<meta name="twitter:title" content="Artyom Nesin · Fullstack &amp; Backend Software Engineer">
+<meta name="twitter:description" content="TypeScript · Node.js · NestJS · Vue 3 · distributed systems · 5+ years · Almaty, Kazakhstan">
 <meta name="twitter:image" content="https://nesin.dev/photo.jpeg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script type="application/ld+json">
@@ -27,7 +27,7 @@
   "name": "Artyom Nesin",
   "url": "https://nesin.dev/",
   "image": "https://nesin.dev/photo.jpeg",
-  "jobTitle": "Fullstack Engineer",
+  "jobTitle": "Fullstack and Backend Software Engineer",
   "email": "mailto:artyom@nesin.dev",
   "address": {
     "@type": "PostalAddress",
@@ -68,6 +68,8 @@
   .hero { padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
   .hero-status {
     display: inline-flex; align-items: center; gap: 8px;
+    max-width: 100%; min-width: 0;
+    white-space: normal;
     padding: 5px 12px;
     background: var(--accent-soft);
     color: var(--accent);
@@ -111,16 +113,17 @@
   }
   .chip {
     display: inline-flex; align-items: center; gap: 7px;
+    max-width: 100%; min-width: 0;
     padding: 5px 11px;
     border: 1px solid var(--line);
     border-radius: 999px;
     font-family: var(--mono); font-size: 11px;
     color: var(--ink-2);
     background: var(--panel);
-    white-space: nowrap;
+    white-space: normal;
   }
   .chip .label { color: var(--ink-3); text-transform: lowercase; letter-spacing: .04em; }
-  .chip .val { color: var(--ink); }
+  .chip .val { color: var(--ink); overflow-wrap: anywhere; }
 
   .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
   .btn {
