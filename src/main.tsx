@@ -1,13 +1,11 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { hydrateRoot } from 'react-dom/client';
 import './shared.css';
 import { App } from './App';
+import type { Lang } from './data';
 
-const rootEl = document.getElementById('root');
-if (!rootEl) throw new Error('root element not found');
-
-createRoot(rootEl).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+document.documentElement.classList.add('js');
+const root = document.getElementById('root');
+if (!root) throw new Error('root element not found');
+const lang: Lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+hydrateRoot(root, <StrictMode><App initialLang={lang} year={Number(root.dataset.year)} /></StrictMode>);

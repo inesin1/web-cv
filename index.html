@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Artyom Nesin · Fullstack &amp; Backend Software Engineer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/src/shared.css">
 <meta name="description" content="Artyom Nesin · Fullstack &amp; Backend Software Engineer in Almaty, Kazakhstan. TypeScript, Node.js, NestJS, Vue 3, distributed systems. 5+ years of experience; open to remote B2B work worldwide (UTC+5, CET overlap).">
 <link rel="canonical" href="https://nesin.dev/">
 <meta property="og:type" content="website">
@@ -379,6 +380,22 @@
     .contact-head { flex-direction: column; align-items: flex-start; }
   }
 
+  /* Progressive reveal: static HTML remains visible unless enhancement is active. */
+  .reveal { opacity: 1; transform: none; }
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(24px); }
+  .js .reveal { transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
+  .nav-link:focus-visible, .logo:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .seg a { padding: 5px 10px; display: inline-flex; align-items: center; border-radius: 999px; font: 11px var(--mono); color: var(--ink-3); }
+  .seg a.on { background: var(--ink); color: var(--bg); }
+  .skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 10px 14px; background: var(--ink); color: var(--bg); transform: translateY(-150%); }
+  .skip-link:focus { transform: none; }
+  .channel:is(button) { width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  @media (max-width: 380px) { .logo strong { display: none; } .nav-inner { padding-left: 12px; padding-right: 12px; } .ctrls { margin-left: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js .reveal:not(.in) { opacity: 1; transform: none; }
+  }
   /* Print */
   @media print {
     @page { size: A4; margin: 14mm 14mm 16mm; }

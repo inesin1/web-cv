@@ -8,16 +8,22 @@
   },
   "scripts": {
     "dev": "npm run redirects && vite",
-    "build": "npm run redirects && tsc -b && vite build",
+    "build": "npm run redirects && tsc -b && vite build && vite build --ssr src/render.tsx --outDir .prerender && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "redirects": "node scripts/gen-redirects.mjs"
+    "redirects": "node scripts/gen-redirects.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:build": "node --test tests/build/*.test.mjs",
+    "test:dev": "node --test tests/dev/*.test.mjs",
+    "test:e2e": "playwright test",
+    "check": "pnpm run typecheck && pnpm run build && pnpm run test:unit && pnpm run test:build && pnpm run test:dev && pnpm run test:e2e"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/node": "^20.19.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

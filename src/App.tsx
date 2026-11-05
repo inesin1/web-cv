@@ -10,6 +10,10 @@ type Theme = 'light' | 'dark';
 function useReveal(dep: unknown) {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -56,14 +60,13 @@ function useActiveSection(ids: readonly SectionId[]): SectionId {
 
 type NavProps = {
   lang: Lang;
-  setLang: (l: Lang) => void;
   theme: Theme;
   setTheme: (t: Theme) => void;
   t: CVData;
   active: SectionId;
 };
 
-function Nav({ lang, setLang, theme, setTheme, t, active }: NavProps) {
+function Nav({ lang, theme, setTheme, t, active }: NavProps) {
   const labels: { id: SectionId; label: string }[] = [
     { id: 'about', label: t.nav.about },
     { id: 'stack', label: t.nav.stack },
@@ -73,7 +76,7 @@ function Nav({ lang, setLang, theme, setTheme, t, active }: NavProps) {
     { id: 'contact', label: t.nav.contact },
   ];
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
       <div className="nav-inner">
         <a href="#top" className="logo">
           <span className="mono">AN</span>
@@ -81,20 +84,20 @@ function Nav({ lang, setLang, theme, setTheme, t, active }: NavProps) {
         </a>
         <div className="nav-links">
           {labels.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className={'nav-link' + (active === l.id ? ' on' : '')}>{l.label}</a>
+            <a key={l.id} href={`#${l.id}`} className={'nav-link' + (active === l.id ? ' on' : '')} aria-current={active === l.id ? 'location' : undefined}>{l.label}</a>
           ))}
         </div>
         <div className="ctrls">
-          <div className="seg">
-            <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
-            <button className={lang === 'ru' ? 'on' : ''} onClick={() => setLang('ru')}>RU</button>
+          <div className="seg" aria-label={lang === 'ru' ? 'Язык страницы' : 'Page language'}>
+            <a lang="en" href="/en/" className={lang === 'en' ? 'on' : ''} aria-current={lang === 'en' ? 'page' : undefined} onClick={(event) => { if (!event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && window.location.hash) { event.preventDefault(); window.location.assign(`/en/${window.location.hash}`); } }}>EN</a>
+            <a lang="ru" href="/ru/" className={lang === 'ru' ? 'on' : ''} aria-current={lang === 'ru' ? 'page' : undefined} onClick={(event) => { if (!event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && window.location.hash) { event.preventDefault(); window.location.assign(`/ru/${window.location.hash}`); } }}>RU</a>
           </div>
           <div className="seg">
-            <button className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')} aria-label="Light mode" title="Light">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <button className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')} aria-label={lang === 'ru' ? 'Светлая тема' : 'Light theme'} aria-pressed={theme === 'light'} title={lang === 'ru' ? 'Светлая тема' : 'Light theme'}>
+              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             </button>
-            <button className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')} aria-label="Dark mode" title="Dark">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <button className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')} aria-label={lang === 'ru' ? 'Тёмная тема' : 'Dark theme'} aria-pressed={theme === 'dark'} title={lang === 'ru' ? 'Тёмная тема' : 'Dark theme'}>
+              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
           </div>
         </div>
@@ -272,8 +275,9 @@ function Education({ t }: { t: CVData }) {
   );
 }
 
-function Contact({ t }: { t: CVData }) {
+function Contact({ t, lang }: { t: CVData; lang: Lang }) {
   const [copied, setCopied] = useState<number | null>(null);
+  const [copyFailed, setCopyFailed] = useState<number | null>(null);
   return (
     <section id="contact">
       <div className="sec-label reveal">{t.contact.kicker}</div>
@@ -285,22 +289,14 @@ function Contact({ t }: { t: CVData }) {
       </div>
       <div className="channels reveal">
         {t.contact.channels.map((c, i) => {
-          const isExternal = c.href?.startsWith('http');
-          return (
-            <a
+        const isExternal = c.href?.startsWith('http');
+        return c.href ? (
+          <a
               key={i}
               className="channel"
-              href={c.href ?? '#'}
+              href={c.href}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'noopener noreferrer' : undefined}
-              onClick={(e) => {
-                if (!c.href) {
-                  e.preventDefault();
-                  navigator.clipboard?.writeText(c.value);
-                  setCopied(i);
-                  setTimeout(() => setCopied(null), 1500);
-                }
-              }}
             >
               <span className="channel-ic">{ICONS[c.icon]}</span>
               <div className="channel-body">
@@ -311,6 +307,12 @@ function Contact({ t }: { t: CVData }) {
                 {copied === i ? '✓' : c.href ? '↗' : '⎘'}
               </span>
             </a>
+          ) : (
+            <button key={i} type="button" className="channel" onClick={async () => {
+              try { await navigator.clipboard.writeText(c.value); setCopyFailed(null); setCopied(i); window.setTimeout(() => setCopied(null), 1500); } catch { setCopied(null); setCopyFailed(i); }
+            }} aria-label={`${lang === 'ru' ? 'Скопировать' : 'Copy'} ${c.label}: ${c.value}`}>
+              <span className="channel-ic" aria-hidden="true">{ICONS[c.icon]}</span><span className="channel-body"><span className="channel-label">{c.label}</span><span className="channel-value">{c.value}</span></span><span className={'channel-action' + (copied === i ? ' ok' : '')} aria-live="polite">{copied === i ? (lang === 'ru' ? 'Скопировано' : 'Copied') : copyFailed === i ? (lang === 'ru' ? 'Не удалось скопировать' : 'Copy failed') : (lang === 'ru' ? 'Копировать' : 'Copy')}</span>
+            </button>
           );
         })}
       </div>
@@ -318,7 +320,7 @@ function Contact({ t }: { t: CVData }) {
   );
 }
 
-function BackTop() {
+function BackTop({ lang }: { lang: Lang }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
@@ -328,59 +330,59 @@ function BackTop() {
   return (
     <button
       className={'back-top' + (show ? ' show' : '')}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Back to top"
-      title="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+      aria-label={lang === 'ru' ? 'Наверх' : 'Back to top'}
+      title={lang === 'ru' ? 'Наверх' : 'Back to top'}
+      tabIndex={show ? 0 : -1}
     >
       ↑
     </button>
   );
 }
 
-function readLang(): Lang {
-  const queryLang = new URLSearchParams(window.location.search).get('lang');
-  if (queryLang === 'ru' || queryLang === 'en') return queryLang;
-  const v = localStorage.getItem('cv_lang');
-  return v === 'ru' || v === 'en' ? v : 'en';
-}
-
-function readTheme(fallback: Theme): Theme {
-  const v = localStorage.getItem('cv_theme');
-  return v === 'light' || v === 'dark' ? v : fallback;
-}
-
-export function App() {
-  const [lang, setLang] = useState<Lang>(readLang);
-  const [theme, setTheme] = useState<Theme>(() => readTheme('dark'));
+export function App({ initialLang = 'en', year = new Date().getFullYear() }: { initialLang?: Lang; year?: number }) {
+  const [lang] = useState<Lang>(initialLang);
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [themeReady, setThemeReady] = useState(false);
   const t = CV_DATA[lang];
   const active = useActiveSection(SECTION_IDS);
 
   useReveal(lang);
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem('cv_theme');
+      if (saved === 'light' || saved === 'dark') setTheme(saved);
+    } catch { /* storage may be blocked */ }
+    setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
     document.body.setAttribute('data-theme', theme);
-    localStorage.setItem('cv_lang', lang);
-    localStorage.setItem('cv_theme', theme);
-  }, [lang, theme]);
+    if (themeReady) {
+      try { localStorage.setItem('cv_lang', lang); localStorage.setItem('cv_theme', theme); } catch { /* storage may be blocked */ }
+    }
+  }, [lang, theme, themeReady]);
 
   return (
     <>
-      <Nav lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} t={t} active={active} />
-      <main className="page">
+      <a className="skip-link" href="#main">{lang === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}</a>
+      <Nav lang={lang} theme={theme} setTheme={setTheme} t={t} active={active} />
+      <main id="main" className="page" tabIndex={-1}>
         <Hero t={t} />
         <About t={t} />
         <Stack t={t} />
         <Experience t={t} />
         <Projects t={t} />
         <Education t={t} />
-        <Contact t={t} />
+        <Contact t={t} lang={lang} />
         <footer>
-          <span>© {new Date().getFullYear()} <span className="l">{t.meta.name}</span></span>
+          <span>© {year} <span className="l">{t.meta.name}</span></span>
           <span>{t.meta.handle} · {t.meta.location}</span>
         </footer>
       </main>
-      <BackTop />
+      <BackTop lang={lang} />
     </>
   );
 }
