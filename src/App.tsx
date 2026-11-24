@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { CV_EN, type CVData } from './data';
+import { CORE_STACK, CV_EN, PROFILE_RESULTS, type CVData } from './data';
 import { ICONS } from './icons';
 
-const SECTION_IDS = ['about', 'stack', 'experience', 'projects', 'education', 'contact'] as const;
+const SECTION_IDS = ['about', 'experience', 'projects', 'stack', 'education', 'contact'] as const;
 type SectionId = (typeof SECTION_IDS)[number];
 
 type Theme = 'light' | 'dark';
@@ -66,14 +66,6 @@ type NavProps = {
 };
 
 function Nav({ theme, setTheme, t, active }: NavProps) {
-  const labels: { id: SectionId; label: string }[] = [
-    { id: 'about', label: t.nav.about },
-    { id: 'stack', label: t.nav.stack },
-    { id: 'experience', label: t.nav.experience },
-    { id: 'projects', label: t.nav.projects },
-    { id: 'education', label: t.nav.education },
-    { id: 'contact', label: t.nav.contact },
-  ];
   return (
     <nav className="nav" aria-label="Main navigation">
       <div className="nav-inner">
@@ -82,8 +74,8 @@ function Nav({ theme, setTheme, t, active }: NavProps) {
           <strong>{t.meta.name}</strong>
         </a>
         <div className="nav-links">
-          {labels.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className={'nav-link' + (active === l.id ? ' on' : '')} aria-current={active === l.id ? 'location' : undefined}>{l.label}</a>
+          {SECTION_IDS.map((id) => (
+            <a key={id} href={`#${id}`} className={'nav-link' + (active === id ? ' on' : '')} aria-current={active === id ? 'location' : undefined}>{t.nav[id]}</a>
           ))}
         </div>
         <div className="ctrls">
@@ -102,38 +94,30 @@ function Nav({ theme, setTheme, t, active }: NavProps) {
 }
 
 function Hero({ t }: { t: CVData }) {
+  const [backendCV] = t.meta.cvs;
   return (
     <header className="hero" id="top">
-      <div className="hero-status reveal in">
-        <span className="pulse"></span>
-        <span>{t.hero.status}</span>
-      </div>
-      <h1 className="hero-name reveal in">{t.meta.name}</h1>
-      <p className="hero-title reveal in">
-        <strong>{t.meta.title}</strong> <span className="hero-sub">{t.meta.subtitle}</span>
-      </p>
-      <p className="hero-role reveal in">{t.hero.intro}</p>
-      <div className="hero-chips reveal in">
-        <span className="chip"><span className="label">location</span><span className="val">{t.meta.location}</span></span>
-        <span className="chip"><span className="label">citizenship</span><span className="val">{t.meta.citizenship}</span></span>
-        <span className="chip"><span className="label">exp</span><span className="val">{t.meta.experience}</span></span>
-        {t.meta.languages.map((l) => (
-          <span key={l.name} className="chip"><span className="label">{l.name}</span><span className="val">{l.level}</span></span>
-        ))}
-        <span className="chip"><span className="label">mode</span><span className="val">{t.meta.availability}</span></span>
-      </div>
-      <div className="hero-cta reveal in">
-        <a href="#contact" className="btn">
-          {t.hero.cta}
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
-        </a>
-        {t.meta.cvs.map((cv) => (
-          <a key={cv.href} href={cv.href} download className="btn ghost">
-            {cv.label}
-            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M7 2v8m0 0L4 7m3 3l3-3M2 12h10"/></svg>
+      <div className="hero-copy">
+        <p className="hero-status">
+          <span className="pulse" aria-hidden="true"></span>
+          {t.hero.status}
+        </p>
+        <h1 className="hero-name">{t.meta.name}</h1>
+        <p className="hero-title">
+          <strong>{t.meta.title}</strong> <span className="hero-sub">{t.meta.subtitle}</span>
+        </p>
+        <p className="hero-role">{t.hero.intro}</p>
+        <p className="hero-meta">{t.meta.location} · {t.meta.experience} of experience</p>
+        <div className="hero-cta">
+          <a href={backendCV.href} download className="btn">
+            {backendCV.label}
+            <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M7 2v8m0 0L4 7m3 3l3-3M2 12h10"/></svg>
           </a>
-        ))}
+          <a href="#contact" className="btn ghost">{t.hero.cta}</a>
+          <a href="/linkedin/" className="hero-link">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <img className="hero-photo" src="/photo.jpeg" alt="Portrait of Artyom Nesin" width={800} height={800} />
     </header>
   );
 }
@@ -141,11 +125,19 @@ function Hero({ t }: { t: CVData }) {
 function About({ t }: { t: CVData }) {
   return (
     <section id="about" className="about">
-      <div className="sec-label reveal">{t.about.kicker}</div>
-      <h2 className="sec-h reveal">{t.about.heading}</h2>
       <div className="reveal">
+        <h2 className="sec-h">{t.about.heading}</h2>
         {t.about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
       </div>
+      <dl className="results reveal" aria-label="Key results">
+        {PROFILE_RESULTS.map(({ label, value, context }) => (
+          <div className="result" key={label}>
+            <dt>{label}</dt>
+            <dd className="result-value">{value}</dd>
+            <dd className="result-context">{context}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -153,15 +145,12 @@ function About({ t }: { t: CVData }) {
 function Stack({ t }: { t: CVData }) {
   return (
     <section id="stack">
-      <div className="sec-label reveal">{t.stack.kicker}</div>
       <h2 className="sec-h reveal">{t.stack.heading}</h2>
       <div className="stack-groups reveal">
-        {t.stack.groups.map((g, i) => (
-          <div key={i} className="stack-group">
+        {CORE_STACK.map((g) => (
+          <div key={g.name} className="stack-group">
             <h3>{g.name}</h3>
-            <div className="stack-items">
-              {g.items.map((it, j) => <span key={j} className="stack-tag">{it}</span>)}
-            </div>
+            <p className="stack-items">{g.items.join(' · ')}</p>
           </div>
         ))}
       </div>
@@ -172,36 +161,22 @@ function Stack({ t }: { t: CVData }) {
 function Experience({ t }: { t: CVData }) {
   return (
     <section id="experience">
-      <div className="sec-label reveal">{t.experience.kicker}</div>
       <h2 className="sec-h reveal">{t.experience.heading}</h2>
       <div className="timeline">
-        {t.experience.items.map((e, i) => {
-          const isNow = e.period.includes('Present') || e.period.includes('настоящее');
-          return (
-            <div key={i} className="job reveal">
-              <div className="job-head">
-                <span className="job-company">{e.company}</span>
-                <span className="job-period">
-                  {e.period}
-                  {isNow && <span className="now">{t.ui.now}</span>}
-                </span>
-              </div>
-              <div className="job-role">{e.role}</div>
-              <div className="job-note">{e.note}</div>
+        {t.experience.items.map((e) => (
+          <article key={e.company} className="job reveal">
+            <div className="job-meta">
+              <h3 className="job-company">{e.company}</h3>
+              <p className="job-period">{e.period}</p>
+            </div>
+            <div className="job-content">
+              <p className="job-role">{e.role}</p>
+              <p className="job-note">{e.note}</p>
               <ul className="job-bullets">
-                {e.bullets.map((b, j) => <li key={j}>{b}</li>)}
+                {[...e.bullets, ...(e.groups ?? []).flatMap((group) => group.bullets)].map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
               </ul>
-              {e.groups?.map((g, gi) => (
-                <div key={gi} className="job-group">
-                  <div className="job-group-title">{g.title}</div>
-                  <ul className="job-bullets">
-                    {g.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                  </ul>
-                </div>
-              ))}
-              <div className="job-stack">
-                {e.stack.map((s, j) => <span key={j}>{s}</span>)}
-              </div>
               {e.links && (
                 <div className="job-links">
                   {e.links.map((l, j) => (
@@ -210,8 +185,8 @@ function Experience({ t }: { t: CVData }) {
                 </div>
               )}
             </div>
-          );
-        })}
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -220,13 +195,12 @@ function Experience({ t }: { t: CVData }) {
 function Projects({ t }: { t: CVData }) {
   return (
     <section id="projects">
-      <div className="sec-label reveal">{t.projects.kicker}</div>
       <h2 className="sec-h reveal">{t.projects.heading}</h2>
       <div className="projects reveal">
         {t.projects.items.map((p, i) => (
           <div key={i} className="proj">
             <div className="proj-head">
-              <span className="proj-name">{p.name}</span>
+              <h3 className="proj-name">{p.name}</h3>
               <span className="proj-role">{p.role}</span>
             </div>
             <p className="proj-desc">{p.desc}</p>
@@ -252,12 +226,11 @@ function Projects({ t }: { t: CVData }) {
 function Education({ t }: { t: CVData }) {
   return (
     <section id="education">
-      <div className="sec-label reveal">{t.education.kicker}</div>
       <h2 className="sec-h reveal">{t.education.heading}</h2>
       <div className="reveal">
         {t.education.items.map((e, i) => (
           <div key={i} className="edu">
-            <div className="edu-school">{e.school}</div>
+            <h3 className="edu-school">{e.school}</h3>
             <div className="edu-degree">{e.degree}</div>
             <div className="edu-period">{e.period}</div>
           </div>
@@ -273,14 +246,15 @@ function Education({ t }: { t: CVData }) {
 function Contact({ t }: { t: CVData }) {
   const [copied, setCopied] = useState<number | null>(null);
   const [copyFailed, setCopyFailed] = useState<number | null>(null);
+  const [, fullstackCV] = t.meta.cvs;
   return (
     <section id="contact">
-      <div className="sec-label reveal">{t.contact.kicker}</div>
-      <div className="contact-head">
+      <div className="contact-head reveal">
         <div>
-          <h2 className="sec-h reveal" style={{ marginBottom: 14 }}>{t.contact.heading}</h2>
-          <p className="contact-blurb reveal">{t.contact.blurb}</p>
+          <h2 className="sec-h" style={{ marginBottom: 14 }}>{t.contact.heading}</h2>
+          <p className="contact-blurb">{t.contact.blurb}</p>
         </div>
+        <a href={fullstackCV.href} download className="btn ghost">{fullstackCV.label}</a>
       </div>
       <div className="channels reveal">
         {t.contact.channels.map((c, i) => {
@@ -365,9 +339,9 @@ export function App({ year = new Date().getFullYear() }: { year?: number }) {
       <main id="main" className="page" tabIndex={-1}>
         <Hero t={t} />
         <About t={t} />
-        <Stack t={t} />
         <Experience t={t} />
         <Projects t={t} />
+        <Stack t={t} />
         <Education t={t} />
         <Contact t={t} />
         <footer>

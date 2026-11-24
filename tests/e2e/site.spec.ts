@@ -78,7 +78,14 @@ test('static routes include real page content when JavaScript is disabled', asyn
     await page.goto(path);
     await expect(page.locator('main h1')).toContainText(text);
     await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
-    if (!path.includes('contacts')) await expect(page.locator('#experience .job').first()).toHaveCSS('opacity', '1');
+    if (!path.includes('contacts')) {
+      await expect(page.getByRole('img', { name: 'Portrait of Artyom Nesin' })).toBeVisible();
+      await expect(page.locator('#about')).toContainText('100,000+');
+      await expect(page.locator('#about')).toContainText('97%');
+      await expect(page.locator('#experience .job').first()).toHaveCSS('opacity', '1');
+      await expect(page.getByRole('link', { name: 'Download Backend CV' })).toHaveAttribute('download', '');
+      await expect(page.getByRole('link', { name: 'Download Fullstack CV' })).toHaveAttribute('download', '');
+    }
   }
   await context.close();
 });

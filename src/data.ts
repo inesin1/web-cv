@@ -102,12 +102,26 @@ export type CVData = {
   }
 }
 
+export const PROFILE_RESULTS = [
+  { label: 'Webhook throughput', value: '100,000+', context: 'events per day with 99.9% delivery reliability' },
+  { label: 'Duplicate resolution', value: '97%', context: 'accuracy, up from ~70%' },
+  { label: 'Peak scheduling latency', value: '<100 ms', context: 'at peak shift starts on a platform handling 500–700 shifts a day' },
+  { label: 'Billing and payments', value: 'Automated payouts', context: 'transactional balances and idempotent payment webhooks' },
+]
+
+export const CORE_STACK = [
+  { name: 'Backend', items: ['TypeScript', 'Node.js', 'NestJS', 'REST APIs', 'WebSockets'] },
+  { name: 'Databases & messaging', items: ['PostgreSQL', 'Redis', 'RabbitMQ', 'Kafka', 'BullMQ'] },
+  { name: 'Infrastructure & observability', items: ['Docker', 'Kubernetes', 'CI/CD', 'Grafana', 'Prometheus'] },
+  { name: 'Frontend', items: ['Vue 3', 'Nuxt', 'Tailwind CSS'] },
+]
+
 export const CV_EN: CVData = {
   meta: {
     name: 'Artyom Nesin',
     handle: '@inesin1',
     title: 'Senior Backend Engineer',
-    subtitle: 'Node.js · NestJS · TypeScript · Distributed Systems',
+    subtitle: 'TypeScript · Node.js · NestJS · PostgreSQL',
     location: 'Batumi, Georgia',
     citizenship: 'Kazakhstan',
     availability: 'Remote B2B · CET / EST overlap · EU relocation',
@@ -117,13 +131,13 @@ export const CV_EN: CVData = {
       { name: 'English', level: 'B2, professional working proficiency' },
     ],
     cvs: [
-      { label: 'Backend CV (EN)', href: '/Artyom_Nesin_Backend_CV_EN.pdf' },
-      { label: 'Fullstack CV (EN)', href: '/Artyom_Nesin_Fullstack_CV_EN.pdf' },
+      { label: 'Download Backend CV', href: '/Artyom_Nesin_Backend_CV_EN.pdf' },
+      { label: 'Download Fullstack CV', href: '/Artyom_Nesin_Fullstack_CV_EN.pdf' },
     ],
   },
   nav: {
     about: 'About',
-    stack: 'Stack',
+    stack: 'Skills',
     experience: 'Experience',
     projects: 'Projects',
     education: 'Education',
@@ -131,20 +145,19 @@ export const CV_EN: CVData = {
   },
   hero: {
     intro:
-      'I design, ship and operate Node.js and NestJS services for event-driven integrations, reliable webhook delivery and transactional billing.',
+      'I design, build, and operate distributed backend systems for reliable integrations, event processing, and payments.',
     cta: 'Get in touch',
-    status: 'Open to remote backend roles and EU relocation',
+    status: 'Open to remote B2B and EU relocation',
   },
   about: {
     heading: 'About',
     kicker: 'Profile',
     paragraphs: [
-      'I have 5+ years of commercial experience with TypeScript, Node.js and NestJS. I take distributed systems from design through production, tune PostgreSQL performance and automate payments and payouts.',
-      'At Rocket.red, I built a pipeline that handled 100,000+ webhook events a day and optimized a CRM scheduling system to respond in under 100 ms at peak shift starts.',
+      'I have 5+ years of commercial experience taking backend systems from design to production across fintech, CRM integrations, and EdTech. My focus is event-driven architecture, reliability, and PostgreSQL performance.',
     ],
   },
   stack: {
-    heading: 'Tech stack',
+    heading: 'Core skills',
     kicker: 'What I work with',
     groups: [
       {
@@ -227,11 +240,11 @@ export const CV_EN: CVData = {
     items: [
       {
         company: 'Rocket.red',
-        role: 'Senior Backend Engineer',
+        role: 'Senior Backend / Fullstack Software Engineer',
         period: 'Jan 2024 - Sep 2026',
         note: 'Remote',
         bullets: [
-          'Built production CRM integrations for fintech and payments, retail and delivery operations.',
+          'Built CRM integrations across fintech, retail, and delivery, including two-way CRM–ERP synchronization via RabbitMQ and webhooks.',
         ],
         groups: [
           {
@@ -245,8 +258,7 @@ export const CV_EN: CVData = {
             title:
               'System 2 · Shift scheduling platform and embedded time tracker',
             bullets: [
-              'Built the backend for a CRM-embedded scheduling and time-tracking system at a large food delivery operator. The system handled 500–700 daily shifts and linked attendance analytics to CRM leads and sales.',
-              'Optimized NestJS and PostgreSQL to keep response times under 100 ms at peak shift starts.',
+              'Built a CRM-embedded scheduling and time-tracking backend for 500–700 daily shifts, tuning NestJS and PostgreSQL to keep response times under 100 ms at peak shift starts.',
             ],
           },
           {
@@ -259,10 +271,7 @@ export const CV_EN: CVData = {
           {
             title: 'Additional work and ownership',
             bullets: [
-              'Implemented two-way synchronization of CRM roles, groups and records with ERP and contractor platforms via RabbitMQ and webhooks.',
-              'Authored the Webhooks marketplace app from scratch and maintained financial apps with 100,000+ installs.',
-              'Reviewed code, mentored junior engineers and supported Kubernetes deployments, GitLab CI/CD and observability.',
-              'Used AI coding agents to prototype features, generate tests and assist with reviews. Personally reviewed AI-assisted changes for correctness, maintainability and security.',
+              'Maintained marketplace integrations with 100,000+ installs, supported Kubernetes deployments, and mentored junior engineers.',
             ],
           },
         ],
@@ -280,14 +289,13 @@ export const CV_EN: CVData = {
         ],
       },
       {
-        company: 'CodeKids.cc',
-        role: 'Software Engineer',
+        company: 'CodeKids School',
+        role: 'Backend / Fullstack Software Engineer',
         period: 'Aug 2022 - Dec 2023',
-        note: 'Remote · commercial EdTech platform, handed over to operations',
+        note: 'Remote',
         bullets: [
-          'Architected and delivered a commercial online learning platform serving hundreds of students, tutors and parents, then handed the stable platform to the operations team.',
-          'Built a NestJS backend with PostgreSQL and Redis for transactional balance tracking, automated tutor payouts and idempotent payment webhooks.',
-          'Built REST APIs and three Vue 3 portals for scheduling and attendance. Deployed services and background workers to Railway.',
+          'Took a commercial EdTech platform from design to production for hundreds of students, tutors, and parents, then handed it over to the operations team.',
+          'Built transactional billing and automated tutor payouts with NestJS, PostgreSQL, and Redis, plus three Vue 3 portals for scheduling and attendance.',
         ],
         stack: [
           'NestJS',
@@ -303,13 +311,13 @@ export const CV_EN: CVData = {
         links: [{ label: 'codekids.cc', href: 'https://codekids.cc' }],
       },
       {
-        company: 'Zlatoust Municipal Institutions',
+        company: 'Zlatoust City Hospital',
         role: 'Backend / Fullstack Software Engineer',
         period: 'Aug 2021 - Jul 2022',
-        note: 'Zlatoust, Russia',
+        note: 'On-site · Zlatoust, Russia',
         bullets: [
-          'As the only developer, designed and built an internal service desk system from scratch (Vue.js, Kotlin/Ktor, MySQL, JWT auth), then rolled it out across seven municipal facilities, improving incident resolution time by over 40%. Also initiated and prototyped an internal document management system.',
-          'Administered core medical and accounting systems (BARS MIS, BARS FOMS, 1C: Kamin), worked with digital signatures (Kontur, Treasury), and maintained the hospital IT infrastructure: 200+ workstations, Windows and Linux servers, and the building network across seven floors.',
+          'Built and rolled out an internal service desk across seven municipal healthcare facilities, reducing average incident resolution time by over 40%.',
+          'Supported medical and accounting systems and maintained Windows and Linux servers and 200+ workstations.',
         ],
         stack: ['Vue.js', 'Kotlin', 'Ktor', 'MySQL', 'JWT'],
       },
@@ -348,9 +356,7 @@ export const CV_EN: CVData = {
       },
     ],
     extras: [
-      'Final project: the service desk system later deployed across the medical institutions of the city.',
       'Won and medalled in regional WorldSkills competitions.',
-      'Core coursework: software development, systems analysis, database design, technical documentation, advanced mathematics.',
     ],
   },
   contact: {

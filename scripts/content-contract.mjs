@@ -2,7 +2,7 @@ const sharedStack = ['TypeScript', 'JavaScript', 'SQL', 'Node.js', 'NestJS', 'We
 const localeFacts = {
   en: {
     location: 'Batumi, Georgia', experience: '5+ years',
-    companies: ['Rocket.red', 'CodeKids.cc', 'Zlatoust Municipal Institutions'],
+    companies: ['Rocket.red', 'CodeKids School', 'Zlatoust City Hospital'],
     periods: ['Jan 2024 - Sep 2026', 'Aug 2022 - Dec 2023', 'Aug 2021 - Jul 2022'],
     stack: [...sharedStack, 'REST APIs', 'Microservices'],
     facts: [
