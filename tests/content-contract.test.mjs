@@ -15,13 +15,13 @@ test('content contract rejects a localized location drift', () => {
 
 test('content contract rejects reordered or changed job years', () => {
   const fixture = structuredClone(CV_DATA);
-  fixture.en.experience.items[0].period = 'Jan 2025 - Nov 2026';
+  fixture.en.experience.items[0].period = 'Jan 2025 - Sep 2026';
   assert.throws(() => validateContent(fixture), /expected employment period/);
 });
 
 test('content contract rejects same-year month drift and reordered employers', () => {
   const fixture = structuredClone(CV_DATA);
-  fixture.en.experience.items[0].period = 'Feb 2024 - Nov 2026';
+  fixture.en.experience.items[0].period = 'Feb 2024 - Sep 2026';
   assert.throws(() => validateContent(fixture), /expected employment period/);
   const reordered = structuredClone(CV_DATA);
   [reordered.en.experience.items[0], reordered.en.experience.items[1]] = [reordered.en.experience.items[1], reordered.en.experience.items[0]];
@@ -37,7 +37,7 @@ test('event volume and dedup accuracy are validated in context', () => {
 
 test('contract requires country-qualified contact location and exact stack entries', () => {
   const location = structuredClone(CV_DATA);
-  location.en.meta.location = 'Almaty';
+  location.en.meta.location = 'Batumi';
   assert.throws(() => validateContent(location), /exact location and country/);
   const stack = structuredClone(CV_DATA);
   stack.ru.stack.groups[0].items = stack.ru.stack.groups[0].items.filter((tech) => tech !== 'TypeScript');

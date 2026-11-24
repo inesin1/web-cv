@@ -6,22 +6,22 @@ import { CV_DATA, PAGE_ROUTES } from '../../.prerender/render.js';
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const fileFor = (pathname) => `dist${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`;
 
-test('each locale and legacy page has exact self-consistent SEO metadata', async () => {
+test('each English page and alias has exact self-consistent SEO metadata', async () => {
   for (const route of PAGE_ROUTES) {
     const html = await readFile(fileFor(route.path), 'utf8');
-    const data = CV_DATA[route.lang];
+    const data = CV_DATA.en;
     const suffix = route.kind === 'contacts' ? 'contacts/' : '';
-    const canonical = `https://nesin.dev/${route.lang}/${suffix}`;
+    const canonical = `https://nesin.dev/en/${suffix}`;
     const title = route.kind === 'contacts' ? `${data.meta.name} — ${data.contact.heading}` : `${data.meta.name} · ${data.meta.title}`;
     assert.ok(html.includes(`<title>${escapeHtml(title)}</title>`), `${route.path}: localized title`);
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1);
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
-    for (const lang of ['en', 'ru', 'x-default']) {
+    for (const lang of ['en', 'x-default']) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${lang}" href="https://nesin.dev/${lang === 'x-default' ? 'en' : lang}/${suffix}">`));
     }
     assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
-    assert.ok(html.includes(`<meta property="og:locale" content="${route.lang === 'ru' ? 'ru_RU' : 'en_US'}">`));
-    assert.ok(html.includes(`<meta property="og:locale:alternate" content="${route.lang === 'ru' ? 'en_US' : 'ru_RU'}">`));
+    assert.ok(html.includes(`<meta property="og:locale" content="en_US">`));
+    assert.doesNotMatch(html, /og:locale:alternate|hreflang="ru"/);
     const description = html.match(/<meta name="description" content="([^"]*)">/)[1];
     assert.ok(description.includes(route.kind === 'contacts' ? escapeHtml(data.contact.blurb) : escapeHtml(data.meta.location)));
     assert.ok(html.includes(`<meta name="twitter:description" content="${description}">`));
@@ -29,8 +29,8 @@ test('each locale and legacy page has exact self-consistent SEO metadata', async
     assert.equal(person.name, data.meta.name);
     assert.equal(person.url, canonical);
     assert.equal(person.jobTitle, data.meta.title);
-    assert.equal(person.address.addressCountry, 'KZ');
-    assert.equal(person.address.addressLocality, route.lang === 'ru' ? 'Алматы' : 'Almaty');
+    assert.equal(person.address.addressCountry, 'GE');
+    assert.equal(person.address.addressLocality, 'Batumi');
     assert.doesNotMatch(html, /NaN|undefined/);
   }
 });

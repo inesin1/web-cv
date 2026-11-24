@@ -24,7 +24,7 @@ after(async () => {
   }
 });
 
-test('extensionless localized dev URLs redirect while preserving query strings', async () => {
+test('extensionless dev URLs redirect while preserving query strings', async () => {
   for (const path of ['/en', '/ru', '/en/contacts', '/ru/contacts']) {
     const response = await fetch(`${origin}${path}?source=test`, { redirect: 'manual' });
     assert.ok([301, 308].includes(response.status), `${path}: expected permanent slash redirect, received ${response.status}`);
@@ -32,17 +32,16 @@ test('extensionless localized dev URLs redirect while preserving query strings',
   }
 });
 
-test('all six development pages contain localized SSR content, metadata and a stable year', async () => {
-  for (const path of ['/', '/contacts/', '/en/', '/ru/', '/en/contacts/', '/ru/contacts/']) {
+test('all four English development pages contain SSR content, metadata and a stable year', async () => {
+  for (const path of ['/', '/contacts/', '/en/', '/en/contacts/']) {
     const response = await fetch(`${origin}${path}`);
     assert.equal(response.status, 200);
     const html = await response.text();
-    const lang = path.startsWith('/ru/') ? 'ru' : 'en';
-    assert.ok(html.includes(`<html lang="${lang}">`));
+    assert.ok(html.includes(`<html lang="en">`));
     assert.match(html, /<div id="root" data-year="\d{4}">/);
     assert.match(html, /<main\b/);
-    assert.ok(html.includes(lang === 'ru' ? 'Артём Несин' : 'Artyom Nesin'));
-    assert.ok(html.includes(`<link rel="canonical" href="https://nesin.dev/${lang}/${path.includes('contacts') ? 'contacts/' : ''}">`));
+    assert.ok(html.includes('Artyom Nesin'));
+    assert.ok(html.includes(`<link rel="canonical" href="https://nesin.dev/en/${path.includes('contacts') ? 'contacts/' : ''}">`));
     assert.doesNotMatch(html, /NaN/);
   }
 });

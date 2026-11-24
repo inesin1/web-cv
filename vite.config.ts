@@ -33,7 +33,7 @@ const localizedDevSsr: Plugin = {
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
-      if (!/^\/(?:(?:en|ru)\/(?:contacts\/)?)?$/.test(pathname) && pathname !== '/contacts/') return next();
+      if (!/^\/(?:en\/(?:contacts\/)?)?$/.test(pathname) && pathname !== '/contacts/') return next();
       if (req.method !== 'GET') return next();
       try {
         const { renderPage, renderDocument, PAGE_ROUTES } = await server.ssrLoadModule('/src/render.tsx');
@@ -42,7 +42,7 @@ const localizedDevSsr: Plugin = {
         const source = route.kind === 'contacts' ? 'contacts/index.html' : 'index.html';
         const template = await server.transformIndexHtml(pathname, await readFile(resolve(root, source), 'utf8'));
         const year = new Date().getFullYear();
-        const rendered = renderPage(route.kind, route.lang, year);
+        const rendered = renderPage(route.kind, year);
         const html = renderDocument(template, route, rendered, year);
         res.statusCode = 200;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');

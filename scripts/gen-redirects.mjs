@@ -8,9 +8,11 @@ const redirects = [
   { path: 'linkedin', url: 'https://www.linkedin.com/in/inesin/', label: 'LinkedIn' },
   { path: 'in', url: 'https://www.linkedin.com/in/inesin/', label: 'LinkedIn' },
   { path: 'email', url: 'mailto:artyom@nesin.dev', label: 'Email' },
-  { path: 'cv', url: '/Artyom_Nesin_Fullstack_CV_EN.pdf', label: 'Fullstack CV (PDF, EN)' },
-  { path: 'cv-en', url: '/Artyom_Nesin_Fullstack_CV_EN.pdf', label: 'Fullstack CV (PDF, EN)' },
-  { path: 'cv-ru', url: '/ru/#top', label: 'CV profile (RU)' },
+  { path: 'cv', url: '/Artyom_Nesin_Backend_CV_EN.pdf', label: 'Backend CV (PDF, EN)' },
+  { path: 'cv-en', url: '/Artyom_Nesin_Backend_CV_EN.pdf', label: 'Backend CV (PDF, EN)' },
+  { path: 'cv-ru', url: '/en/#top', label: 'CV profile (EN)' },
+  { path: 'ru', url: '/en/', label: 'CV profile (EN)', preserveHash: true },
+  { path: 'ru/contacts', url: '/en/contacts/', label: 'Contacts (EN)', preserveHash: true },
   { path: 'cv-fullstack', url: '/Artyom_Nesin_Fullstack_CV_EN.pdf', label: 'Fullstack CV (PDF, EN)' },
   { path: 'cv-backend', url: '/Artyom_Nesin_Backend_CV_EN.pdf', label: 'Backend CV (PDF, EN)' },
   { path: 'cal', url: 'https://calendly.com/artem-nesin', label: 'Calendly' },
@@ -25,7 +27,7 @@ const escapeHtml = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const html = ({ url, label }) => {
+const html = ({ url, label, preserveHash }) => {
   const u = escapeHtml(url);
   const l = escapeHtml(label);
   const display = escapeHtml(url.replace(/^https?:\/\//, ''));
@@ -38,7 +40,7 @@ const html = ({ url, label }) => {
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="${u}" />
     <meta http-equiv="refresh" content="0; url=${u}" />
-    <script>window.location.replace(${scriptUrl});</script>
+    <script>window.location.replace(${scriptUrl}${preserveHash ? ' + window.location.hash' : ''});</script>
   </head>
   <body>
     <p>Redirecting to <a href="${u}">${display}</a>…</p>
